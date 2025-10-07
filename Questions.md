@@ -1,0 +1,24 @@
+# Questions
+LINQ cleanup & transform (4 pts)
+Input: var data = new [] { " a", "B", "", " c ", null, "Dd" };
+Return upper-cased, trimmed, non-null/empty items, sorted ascending.
+
+
+SOLID in practice (4 pts)
+Pick two SOLID principles used in API design. For each, give (1) a 1-sentence definition and (2) a concrete example from a typical ASP.NET Core backend (e.g., controllers/services, validation, repositories).
+
+
+ASP.NET Core DI + options (3 pts)
+Register IEmailSender with scoped SmtpEmailSender and inject it into a minimal-API endpoint. Also show how you’d bind and read SmtpOptions via IOptions<SmtpOptions>.
+
+
+Status codes (3 pts)
+Give an example each where you’d return 400, 404, 409 in a REST API.
+
+
+Async & ConfigureAwait (3 pts)
+When (if ever) is ConfigureAwait(false) relevant in ASP.NET Core, and why?
+
+
+Git/Azure DevOps flow (3 pts)
+Briefly outline a sensible branch & PR policy for a small team using Azure DevOps repos/pipelines (branches, required checks, code review count).
