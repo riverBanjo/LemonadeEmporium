@@ -18,6 +18,15 @@ var uppercaseLetters = data
 SOLID in practice (4 pts)
 Pick two SOLID principles used in API design. For each, give (1) a 1-sentence definition and (2) a concrete example from a typical ASP.NET Core backend (e.g., controllers/services, validation, repositories).
 
+> Single Responsibility Principle
+> Definition - Classes should focus on single responsibilities and change only in regards to that domain of responsibility.
+>
+> Example: The domain `Order` should have an `OrderController` and an `OrderService`. Each class should handle orchestrating and service processing accordingly.
+
+> Dependency Inversion Principle
+> Definition - Classes dealing in high level logic should depend upon abstract interfaces and not concrete classes.
+>
+> Example: The controller `OrderController` uses the `IOrderRepository` rather than the concrete `SQLiteOrderRepository` or `InMemoryOrderRepository`.
 
 ASP.NET Core DI + options (3 pts)
 Register IEmailSender with scoped SmtpEmailSender and inject it into a minimal-API endpoint. Also show how you’d bind and read SmtpOptions via IOptions<SmtpOptions>.
