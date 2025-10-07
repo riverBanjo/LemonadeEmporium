@@ -3,6 +3,17 @@ LINQ cleanup & transform (4 pts)
 Input: var data = new [] { " a", "B", "", " c ", null, "Dd" };
 Return upper-cased, trimmed, non-null/empty items, sorted ascending.
 
+> What I think makes the most sense was this code which removes null and whitespace entries first. Even though you didn't explicitly ask for it I used the localized version of ToUpper to transform the letters. Next step is to order ascending. Lastly, I return it as a list.
+
+```
+var data = new[] { " a", "B", "", " c ", null, "Dd" };
+
+var uppercaseLetters = data
+    .Where(letter => !string.IsNullOrWhiteSpace(letter))
+    .Select(letter => letter.Trim().ToUpperInvariant())
+    .OrderBy(letter => letter)
+    .ToList();
+```
 
 SOLID in practice (4 pts)
 Pick two SOLID principles used in API design. For each, give (1) a 1-sentence definition and (2) a concrete example from a typical ASP.NET Core backend (e.g., controllers/services, validation, repositories).
