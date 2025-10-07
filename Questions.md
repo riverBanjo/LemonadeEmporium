@@ -31,6 +31,32 @@ Pick two SOLID principles used in API design. For each, give (1) a 1-sentence de
 ASP.NET Core DI + options (3 pts)
 Register IEmailSender with scoped SmtpEmailSender and inject it into a minimal-API endpoint. Also show how you’d bind and read SmtpOptions via IOptions<SmtpOptions>.
 
+```
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
+app.MapPost("/send-email", async (IEmailSender emailSender, IOptions<SmtpOptions> smtpOptions) =>
+{
+	await emailSender.SendAsync("test@example.com", "Hello!", "This is a test email.");
+
+	return Results.Ok(new
+	{
+		Host = smtpOptions.Value.Host,
+		Port = smtpOptions.Value.Port,
+		Message = "Email sent successfully (simulation)."
+	});
+});
+```
+
+```
+public class SmtpEmailSender : IEmailSender
+{
+	private readonly SmtpOptions _options;
+
+	public SmtpEmailSender(IOptions<SmtpOptions> options)
+	{
+		_options = options.Value;
+	}
+}
+```
 
 Status codes (3 pts)
 Give an example each where you’d return 400, 404, 409 in a REST API.
