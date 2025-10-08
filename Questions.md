@@ -107,6 +107,7 @@ DELETE /api/opportunity/1
 Async & ConfigureAwait (3 pts)
 When (if ever) is ConfigureAwait(false) relevant in ASP.NET Core, and why?
 
+> Due to the TaskScheduler you no longer need to use ConfigureAwait(false) on an await. The only case you'd need it is if your code is running in a SynchronizationContext environment.
 
 Git/Azure DevOps flow (3 pts)
 Briefly outline a sensible branch & PR policy for a small team using Azure DevOps repos/pipelines (branches, required checks, code review count).
