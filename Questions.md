@@ -61,6 +61,48 @@ public class SmtpEmailSender : IEmailSender
 Status codes (3 pts)
 Give an example each where you’d return 400, 404, 409 in a REST API.
 
+400:
+```
+POST /api/orders
+{
+    "price": -1
+}
+
+POST /api/orders
+{
+    "name": "Widget",
+    "price": 19.99 //missing closing paranthesis
+
+GET /api/orders/1234?max=-5
+```
+404
+```
+POST /notapi/orders
+{
+    "orderId": 1234
+}
+
+GET /api/orders/0
+
+DELETE /api/orders/0
+```
+409
+```
+POST /api/users
+{
+    "email": email.that.exists@the.system.already
+}
+
+POST /api/opportunity
+{
+    "phone": 1231231234,
+    "address": "123 Address lane, exists, INSYSTEM",
+    "appointmentId": 101010 // business logic determines that we can't book an appointment for an address that has an appointment already scheduled.
+}
+
+DELETE /api/opportunity/1
+// Opportunity 1 has an active appointment that hasn't been deleted yet.
+```
 
 Async & ConfigureAwait (3 pts)
 When (if ever) is ConfigureAwait(false) relevant in ASP.NET Core, and why?
