@@ -111,3 +111,11 @@ When (if ever) is ConfigureAwait(false) relevant in ASP.NET Core, and why?
 
 Git/Azure DevOps flow (3 pts)
 Briefly outline a sensible branch & PR policy for a small team using Azure DevOps repos/pipelines (branches, required checks, code review count).
+
+> have a main branch that's protected. Create a working {worktype}/{itemid}-{slug} off of the main branch where {worktype} is either feature or bugfix. Commit any work into working branch often. Create a Pull Request into the main branch and have an Azure Devops pipeline run: A build, Unit Testing, and a deploy to a develop environment. PR can **not** be merged if:
+> - the build failed
+> - any automated testing failed
+> - there is no passing review
+> - there is no passing validation (QA|UAT|AC is met)
+> 
+> Merged code deploys to a beta environemt where a sanity check is performed before swapped to live.
