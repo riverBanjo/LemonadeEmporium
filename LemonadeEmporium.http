@@ -1,0 +1,6 @@
+@LemonadeEmporium_HostAddress = http://localhost:5081
+
+GET {{LemonadeEmporium_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
