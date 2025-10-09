@@ -1,6 +1,61 @@
 @LemonadeEmporium_HostAddress = http://localhost:5081
 
-GET {{LemonadeEmporium_HostAddress}}/weatherforecast/
+# Create Order
+POST {{LemonadeEmporium_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "customer-123",
+  "items": [
+    {
+      "sku": "LEMON-001",
+      "quantity": 2,
+      "price": 15.50
+    },
+    {
+      "sku": "SUGAR-001",
+      "quantity": 1,
+      "price": 5.00
+    }
+  ]
+}
+
+###
+
+# Get Order by ID (replace {orderId} with actual ID from create response)
+GET {{LemonadeEmporium_HostAddress}}/api/orders/{orderId}
 Accept: application/json
+
+###
+
+# List Orders with filtering
+GET {{LemonadeEmporium_HostAddress}}/api/orders?customerId=customer-123&page=1&pageSize=10
+Accept: application/json
+
+###
+
+# Update Order (replace {orderId} with actual ID)
+PUT {{LemonadeEmporium_HostAddress}}/api/orders/{orderId}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "sku": "LEMON-001",
+      "quantity": 3,
+      "price": 15.50
+    }
+  ]
+}
+
+###
+
+# Lock Order (replace {orderId} with actual ID)
+POST {{LemonadeEmporium_HostAddress}}/api/orders/{orderId}/lock
+
+###
+
+# Delete Order (replace {orderId} with actual ID)
+DELETE {{LemonadeEmporium_HostAddress}}/api/orders/{orderId}
 
 ###
